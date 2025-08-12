@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Developer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --secondary: #10b981;
+            --dark: #1e293b;
+            --light: #f8fafc;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            transition: all 0.3s ease;
+        }
+
+        body.dark {
+            background-color: var(--dark);
+            color: var(--light);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-card {
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: scale(1.03);
+        }
+
+        .theme-toggle:focus {
+            outline: none;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Navbar -->
+    <nav class="fixed w-full bg-white/80 dark:bg-slate-800/80 backdrop-blur-md z-50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-blue-500">Portfolio</h1>
+            <div class="flex items-center space-x-8">
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link">Home</a>
+                    <a href="#skills" class="nav-link">Skills</a>
+                    <a href="#projects" class="nav-link">Projects</a>
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </div>
+                <button id="themeToggle" class="theme-toggle p-2 rounded-full bg-gray-200 dark:bg-slate-700">
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-yellow-500" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd" />
+                    </svg>
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-300 hidden" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
+                    </svg>
+                </button>
+                <button id="mobileMenuBtn" class="md:hidden">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white dark:bg-slate-800 py-4 px-6 absolute w-full shadow-lg">
+            <div class="flex flex-col space-y-4">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-16">
+        <div class="max-w-6xl mx-auto px-6 py-20 flex flex-col md:flex-row items-center justify-between">
+            <div class="md:w-1/2 space-y-6">
+                <h1 class="text-5xl md:text-6xl font-bold leading-tight">
+                    Hi, I'm <span class="text-blue-500">SUDHA FATIMA</span>
+                </h1>
+                <h2 class="text-2xl md:text-3xl text-gray-600 dark:text-gray-300">Full Stack Web Developer</h2>
+                <p class="text-lg text-gray-600 dark:text-gray-300">
+                    I build exceptional digital experiences with clean, efficient code and intuitive user interfaces.
+                </p>
+                <div class="flex space-x-4 pt-4">
+                    <a href="#contact" class="px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition">Contact Me</a>
+                    <a href="#projects" class="px-6 py-3 border-2 border-blue-500 text-blue-500 dark:text-blue-400 rounded-lg hover:bg-blue-50 dark:hover:bg-slate-700 transition">View Work</a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center mt-10 md:mt-0">
+                <div class="relative">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d6c71eae-d817-433e-b69a-4bb4bedb14a4.png" alt="Professional developer working in a modern office with dual monitors and a laptop" class="rounded-full w-64 h-64 md:w-80 md:h-80 object-cover border-4 border-blue-500 shadow-xl" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-gray-100 dark:bg-slate-700">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12">My <span class="text-blue-500">Skills</span></h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Skill Card 1 -->
+                <div class="skill-card bg-white dark:bg-slate-800 p-6 rounded-lg shadow-md text-center transition">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 dark:bg-slate-700 rounded-full flex items-center justify-center">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/70787ff3-80bb-4af1-8c37-032e4dd28d65.png" alt="HTML5 logo" class="w-10 h-10 object-contain" />
+                    </div>
+                    <h3 class="font-semibold text-lg">HTML5</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mt-2">Semantic, accessible markup</p>
+                </div>
+
+                <!-- Skill Card 2 -->
+                <div class="skill-card bg-white dark:bg-slate-800 p-6 rounded-lg shadow-md text-center transition">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 dark:bg-slate-700 rounded-full flex items-center justify-center">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/dfbbea24-084d-4569-a570-123ea1eb9ef5.png" alt="CSS3 logo" class="w-10 h-10 object-contain" />
+                    </div>
+                    <h3 class="font-semibold text-lg">CSS3</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mt-2">Responsive designs and animations</p>
+                </div>
+
+                <!-- Skill Card 3 -->
+                <div class="skill-card bg-white dark:bg-slate-800 p-6 rounded-lg shadow-md text-center transition">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 dark:bg-slate-700 rounded-full flex items-center justify-center">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/686c556e-f423-47f9-b74c-ce821bf4dbb8.png" alt="JavaScript logo" class="w-10 h-10 object-contain" />
+                    </div>
+                    <h3 class="font-semibold text-lg">JavaScript</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mt-2">Modern ES6+ features</p>
+                </div>
+
+                <!-- Skill Card 4 -->
+                <div class="skill-card bg-white dark:bg-slate-800 p-6 rounded-lg shadow-md text-center transition">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 dark:bg-slate-700 rounded-full flex items-center justify-center">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3e438eea-e1fa-464d-94d1-d7b9847c9392.png" alt="React logo" class="w-10 h-10 object-contain" />
+                    </div>
+                    <h3 class="font-semibold text-lg">React</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mt-2">Component-based architecture</p>
+                </div>
+
+                <!-- Skill Card 5 -->
+                <div class="skill-card bg-white dark:bg-slate-800 p-6 rounded-lg shadow-md text-center transition">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 dark:bg-slate-700 rounded-full flex items-center justify-center">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e1953f41-f4c0-419f-90db-061ecaef70c0.png" alt="Node.js logo" class="w-10 h-10 object-contain" />
+                    </div>
+                    <h3 class="font-semibold text-lg">Node.js</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mt-2">Backend development</p>
+                </div>
+
+                <!-- Skill Card 6 -->
+                <div class="skill-card bg-white dark:bg-slate-800 p-6 rounded-lg shadow-md text-center transition">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 dark:bg-slate-700 rounded-full flex items-center justify-center">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a3d0060d-b26d-418b-a9a6-1cb625c6cae8.png" alt="Database icon" class="w-10 h-10 object-contain" />
+                    </div>
+                    <h3 class="font-semibold text-lg">Databases</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mt-2">MongoDB, PostgreSQL</p>
+                </div>
+
+                <!-- Skill Card 7 -->
+                <div class="skill-card bg-white dark:bg-slate-800 p-6 rounded-lg shadow-md text-center transition">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 dark:bg-slate-700 rounded-full flex items-center justify-center">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b7de8804-c9bc-450f-adb8-aeaabf6604ed.png" alt="Git logo" class="w-10 h-10 object-contain" />
+                    </div>
+                    <h3 class="font-semibold text-lg">Git</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mt-2">Version control management</p>
+                </div>
+
+                <!-- Skill Card 8 -->
+                <div class="skill-card bg-white dark:bg-slate-800 p-6 rounded-lg shadow-md text-center transition">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 dark:bg-slate-700 rounded-full flex items-center justify-center">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/316b5b93-1b09-4cd8-a349-f1bc3c9533b2.png" alt="UI/UX design icon" class="w-10 h-10 object-contain" />
+                    </div>
+                    <h3 class="font-semibold text-lg">UI/UX Design</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mt-2">User-centered interfaces</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-5">Featured <span class="text-blue-500">Projects</span></h2>
+            <p class="text-center text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-12">Here are some of my proudest projects showcasing my abilities as a developer.</p>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-slate-700">
+                    <div class="relative overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7c47db16-31eb-4f5d-a91e-b311cd7f6922.png" alt="E-commerce website dashboard with product listings and analytics charts" class="w-full h-48 object-cover" />
+                    </div>
+                    <div class="p-6 bg-white dark:bg-slate-800">
+                        <h3 class="text-xl font-semibold mb-2">E-Commerce Platform</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">
+                            Full-featured online store with cart functionality, user authentication, and payment processing.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-blue-100 dark:bg-slate-700 text-blue-800 dark:text-blue-200 rounded-full text-sm">React</span>
+                            <span class="px-3 py-1 bg-blue-100 dark:bg-slate-700 text-blue-800 dark:text-blue-200 rounded-full text-sm">Node.js</span>
+                            <span class="px-3 py-1 bg-blue-100 dark:bg-slate-700 text-blue-800 dark:text-blue-200 rounded-full text-sm">MongoDB</span>
+                        </div>
+                        <div class="flex space-x-3">
+                            <a href="#" class="text-blue-500 hover:text-blue-700 dark:hover:text-blue-400 font-medium">View Live</a>
+                            <a href="#" class="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 font-medium">Code</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-slate-700">
+                    <div class="relative overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/396c4456-cef7-45ff-a1e0-7cd13899f7c7.png" alt="Task management application interface showing kanban board and calendar view" class="w-full h-48 object-cover" />
+                    </div>
+                    <div class="p-6 bg-white dark:bg-slate-800">
+                        <h3 class="text-xl font-semibold mb-2">Task Management App</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">
+                            Productivity tool with task management, team collaboration, and project tracking features.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-blue-100 dark:bg-slate-700 text-blue-800 dark:text-blue-200 rounded-full text-sm">React</span>
+                            <span class="px-3 py-1 bg-blue-100 dark:bg-slate-700 text-blue-800 dark:text-blue-200 rounded-full text-sm">Redux</span>
+                            <span class="px-3 py-1 bg-blue-100 dark:bg-slate-700 text-blue-800 dark:text-blue-200 rounded-full text-sm">Firebase</span>
+                        </div>
+                        <div class="flex space-x-3">
+                            <a href="#" class="text-blue-500 hover:text-blue-700 dark:hover:text-blue-400 font-medium">View Live</a>
+                            <a href="#" class="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 font-medium">Code</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-slate-700">
+                    <div class="relative overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f13f3896-572f-4da5-8611-d1d8b4507e41.png" alt="Weather application showing current conditions and 5-day forecast with animated icons" class="w-full h-48 object-cover" />
+                    </div>
+                    <div class="p-6 bg-white dark:bg-slate-800">
+                        <h3 class="text-xl font-semibold mb-2">Weather Dashboard</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">
+                            Real-time weather application with location-based forecasts and historical data.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-blue-100 dark:bg-slate-700 text-blue-800 dark:text-blue-200 rounded-full text-sm">JavaScript</span>
+                            <span class="px-3 py-1 bg-blue-100 dark:bg-slate-700 text-blue-800 dark:text-blue-200 rounded-full text-sm">API</span>
+                            <span class="px-3 py-1 bg-blue-100 dark:bg-slate-700 text-blue-800 dark:text-blue-200 rounded-full text-sm">CSS3</span>
+                        </div>
+                        <div class="flex space-x-3">
+                            <a href="#" class="text-blue-500 hover:text-blue-700 dark:hover:text-blue-400 font-medium">View Live</a>
+                            <a href="#" class="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 font-medium">Code</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-100 dark:bg-slate-700">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/eb60e3be-e095-46dc-9637-f455a12133ed.png" alt="Portrait of professional web developer in a casual work environment" class="rounded-lg shadow-xl w-full max-w-md" />
+                </div>
+                <div class="md:w-1/2 md:pl-10">
+                    <h2 class="text-3xl font-bold mb-6">About <span class="text-blue-500">Me</span></h2>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4 leading-relaxed">
+                        I'm a passionate full-stack developer with 5+ years of experience building modern web applications. 
+                        I specialize in creating responsive, accessible websites and applications with clean, maintainable code.
+                    </p>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4 leading-relaxed">
+                        My approach focuses on understanding user needs to create intuitive interfaces that solve real problems. 
+                        I believe in writing performant code that's well-documented and testable.
+                    </p>
+                    <p class="text-gray-600 dark:text-gray-300 mb-8 leading-relaxed">
+                        When I'm not coding, you can find me contributing to open source projects, learning new technologies, 
+                        or hiking in the mountains to clear my mind.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition">Download Resume</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-5">Get In <span class="text-blue-500">Touch</span></h2>
+            <p class="text-center text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-12">
+                Have a project in mind or want to discuss potential opportunities? Feel free to reach out!
+            </p>
+            <div class="bg-white dark:bg-slate-800 rounded-lg shadow-xl p-8">
+                <form id="contactForm" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block text-gray-700 dark:text-gray-300 mb-2">Name</label>
+                            <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 dark:border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-slate-700">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-gray-700 dark:text-gray-300 mb-2">Email</label>
+                            <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 dark:border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-slate-700">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="subject" class="block text-gray-700 dark:text-gray-300 mb-2">Subject</label>
+                        <input type="text" id="subject" class="w-full px-4 py-2 border border-gray-300 dark:border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-slate-700">
+                    </div>
+                    <div>
+                        <label for="message" class="block text-gray-700 dark:text-gray-300 mb-2">Message</label>
+                        <textarea id="message" rows="5" class="w-full px-4 py-2 border border-gray-300 dark:border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-slate-700"></textarea>
+                    </div>
+                    <button type="submit" class="w-full px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 dark:bg-slate-900 text-white py-12">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <h2 class="text-2xl font-bold">Portfolio</h2>
+                    <p class="text-gray-400 mt-2">Building digital experiences that matter</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2db7564d-1b6d-49a8-9e04-b971967a89a9.png" alt="GitHub logo" class="w-6 h-6" />
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/727aba19-439e-47d6-ac95-0ca93306eff8.png" alt="LinkedIn logo" class="w-6 h-6" />
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2535399c-9e97-499c-8c64-22f574d9b58a.png" alt="Twitter/X logo" class="w-6 h-6" />
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3270a0f1-50d4-48db-a50a-014ffd0febd3.png" alt="Instagram logo" class="w-6 h-6" />
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400">© 2023 All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-400 hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('themeToggle');
+        const sunIcon = document.getElementById('sun');
+        const moonIcon = document.getElementById('moon');
+        
+        // Check for saved theme preference or use preferred color scheme
+        const savedTheme = localStorage.getItem('theme') || 
+                          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        
+        // Apply the saved theme
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark');
+            sunIcon.classList.add('hidden');
+            moonIcon.classList.remove('hidden');
+        } else {
+            document.body.classList.remove('dark');
+            sunIcon.classList.remove('hidden');
+            moonIcon.classList.add('hidden');
+        }
+        
+        // Toggle theme on button click
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.body.classList.toggle('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            
+            if (isDark) {
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            } else {
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            }
+        });
+        
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when a link is clicked
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // Smooth scrolling for all links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Form submission
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // In a real app, you would send this data to a server
+            console.log('Form submitted:', { name, email, subject, message });
+            
+            // Show success message
+            alert('Thank you for your message! I will get back to you soon.');
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>
+
